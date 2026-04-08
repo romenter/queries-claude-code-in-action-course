@@ -2,10 +2,13 @@
 // to "@anthropic-ai/claude-agent-sdk"
 import { query } from "@anthropic-ai/claude-agent-sdk";
 
-const prompt = "";
+const prompt = "Add a description in the package.json file";
 
 for await (const message of query({
   prompt,
+  options: {
+    allowedTools: ["Edit"]
+  }
 })) {
   console.log(JSON.stringify(message, null, 2));
 }
